@@ -1,0 +1,9 @@
+node_modules
+dist
+uploads
+logs
+.idea
+.vscode
+.DS_Store
+mise.local.toml
+*.tsbuildinfo
