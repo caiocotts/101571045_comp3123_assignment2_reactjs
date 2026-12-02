@@ -1,6 +1,6 @@
 import request from 'supertest'
 import { beforeEach, describe, expect, it } from 'vitest'
-import app from '../app'
+import app from '../app.ts'
 
 const SIGNUP = '/api/v1/user/signup'
 const LOGIN = '/api/v1/user/login'
@@ -88,7 +88,7 @@ describe('POST /api/v1/user/login', () => {
 	})
 
 	describe('given correct credentials using the username', () => {
-		it('should respond with 200 and the user', async () => {
+		it('should respond with 200, the user and a token', async () => {
 			const res = await request(app).post(LOGIN).send({
 				username: validUser.username,
 				password: validUser.password,
@@ -97,6 +97,7 @@ describe('POST /api/v1/user/login', () => {
 			expect(res.status).toBe(200)
 			expect(res.body.message).toBe('Login successful')
 			expect(res.body.user.username).toBe(validUser.username)
+			expect(res.body.token).toMatch(/^[\w-]+\.[\w-]+\.[\w-]+$/)
 		})
 	})
 
@@ -152,5 +153,14 @@ describe('POST /api/v1/user/login', () => {
 			expect(res.status).toBe(400)
 			expect(res.body.fields).toHaveProperty('password')
 		})
+	})
+})
+
+describe('GET /health', () => {
+	it('should report the database as connected', async () => {
+		const res = await request(app).get('/health')
+
+		expect(res.status).toBe(200)
+		expect(res.body).toMatchObject({ status: 'ok', database: 'connected' })
 	})
 })

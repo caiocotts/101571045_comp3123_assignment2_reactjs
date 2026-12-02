@@ -1,4 +1,5 @@
-import employeeRouter from './employeeRouter'
-import userRouter from './userRouter'
+import employeeRouter from './employeeRouter.ts'
+import healthRouter from './healthRouter.ts'
+import userRouter from './userRouter.ts'
 
-export { employeeRouter, userRouter }
+export { employeeRouter, healthRouter, userRouter }

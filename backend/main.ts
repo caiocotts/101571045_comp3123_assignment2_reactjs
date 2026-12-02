@@ -1,11 +1,14 @@
+import fs from 'node:fs'
 import mongoose from 'mongoose'
-import app from './app'
+import app from './app.ts'
+import config from './config.ts'
+import logger from './services/logger.ts'
 
-const PORT = process.env.PORT || ''
-const DB_STRING = process.env.DB_STRING || ''
+fs.mkdirSync(config.uploadDir, { recursive: true })
 
-await mongoose.connect(DB_STRING)
+await mongoose.connect(config.mongodbUri)
+logger.info('connected to database', { database: mongoose.connection.name })
 
-app.listen(PORT, () => {
-	console.log(`server ready to accept requests\nlistening on port: ${PORT}`)
+app.listen(config.port, () => {
+	logger.info('server listening', { port: config.port })
 })

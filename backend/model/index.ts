@@ -1,4 +1,4 @@
-import Employee from './employee'
-import User from './user'
+import Employee from './employee.ts'
+import User from './user.ts'
 
 export { Employee, User }

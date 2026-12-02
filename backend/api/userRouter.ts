@@ -1,14 +1,16 @@
 import bcrypt from 'bcrypt'
 import express from 'express'
 import mongoose from 'mongoose'
-import { User } from '../model'
-import MongoDBErrors from './mongoErrors'
+import { authRateLimit } from '../middleware/rateLimit.ts'
+import { User } from '../model/index.ts'
+import { signToken } from '../services/token.ts'
+import MongoDBErrors from './mongoErrors.ts'
 import {
 	type FieldErrors,
 	fromMongooseValidationError,
 	missingFields,
 	validationFailed,
-} from './validation'
+} from './validation.ts'
 
 type SignUpRequest = {
 	username: string
@@ -69,7 +71,7 @@ const toPublicUser = (user: {
 	email: user.email,
 })
 
-userRouter.post('/signup', async (req, res) => {
+userRouter.post('/signup', authRateLimit, async (req, res) => {
 	const signUpRequest: SignUpRequest = req.body ?? {}
 
 	const missingKeys = checkMissingKeys(signUpRequest)
@@ -116,7 +118,7 @@ userRouter.post('/signup', async (req, res) => {
 	}
 })
 
-userRouter.post('/login', async (req, res) => {
+userRouter.post('/login', authRateLimit, async (req, res) => {
 	const loginRequest: LoginRequest = req.body ?? {}
 
 	const nonStringKeys = checkNonStringKeys(req.body ?? {}, [
@@ -153,9 +155,12 @@ userRouter.post('/login', async (req, res) => {
 		return res.status(401).json({ error: 'Invalid username/email or password' })
 	}
 
-	res
-		.status(200)
-		.json({ message: 'Login successful', user: toPublicUser(userDoc) })
+	const token = await signToken(String(userDoc._id), userDoc.username)
+	res.status(200).json({
+		message: 'Login successful',
+		token,
+		user: toPublicUser(userDoc),
+	})
 })
 
 export default userRouter

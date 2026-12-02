@@ -1,0 +1,4 @@
+# Local development settings. JWT_SECRET goes in the git-ignored mise.local.toml.
+[env]
+MONGODB_URI = "mongodb://localhost:27017/comp3123_assignment2"
+CORS_ORIGIN = "http://localhost:5173"

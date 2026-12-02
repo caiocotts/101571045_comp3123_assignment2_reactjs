@@ -1,7 +1,7 @@
 import { MongoMemoryServer } from 'mongodb-memory-server'
 import mongoose from 'mongoose'
 import { afterAll, afterEach, beforeAll } from 'vitest'
-import { Employee, User } from './model'
+import { Employee, User } from './model/index.ts'
 
 let mongo: MongoMemoryServer
 

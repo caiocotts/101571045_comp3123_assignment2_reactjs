@@ -14,6 +14,12 @@ const Employee = model(
 	'Employee',
 	new Schema(
 		{
+			owner: {
+				type: Schema.Types.ObjectId,
+				ref: 'User',
+				required: true,
+				index: true,
+			},
 			firstName: requiredString('firstName', 50),
 			lastName: requiredString('lastName', 50),
 			email: {
@@ -35,8 +41,18 @@ const Employee = model(
 				required: [true, 'dateOfJoining is required'],
 			},
 			department: requiredString('department', 100),
+			profilePicture: { type: String, default: null },
 		},
-		{ timestamps: true },
+		{
+			timestamps: true,
+			toJSON: {
+				versionKey: false,
+				transform: (_doc, ret: Record<string, unknown>) => {
+					delete ret.owner
+					return ret
+				},
+			},
+		},
 	),
 )
 
