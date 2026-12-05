@@ -1,3 +1,14 @@
 [tools]
 node = "24"
 pnpm = "12.3.4"
+
+# Docker Compose settings. The secrets go in the git-ignored mise.local.toml.
+[env]
+MONGO_EXPRESS_PORT = "8081"
+JWT_EXPIRES_IN = "2h"
+AUTH_RATE_LIMIT = "20"
+FRONTEND_URL = "http://localhost:8080"
+BACKEND_URL = "http://localhost:3000"
+MONGO_ROOT_PASSWORD = { required = "set it in mise.local.toml" }
+MONGO_EXPRESS_PASSWORD = { required = "set it in mise.local.toml" }
+JWT_SECRET = { required = "set it in mise.local.toml" }
