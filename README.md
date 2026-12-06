@@ -287,6 +287,7 @@ docker compose exec backend tail -f logs/access.log
   - Run the folders in order. Login saves `token`, and Create saves `employeeId`.
   - The three picture requests need you to choose a file in the `profilePicture` form-data row.
   - Every request has a status-code test, covering both success and failure cases.
+- **Code quality:** each package has `pnpm format` / `pnpm format:check` ([oxfmt](https://oxc.rs/docs/guide/usage/formatter)) and `pnpm lint` ([Biome](https://biomejs.dev) linter and import sorting). The backend also has `pnpm typecheck`.
 - **Two-user check:** sign up two users and give each some employees. Each user then:
   - sees only their own employees in the list and in search results;
   - gets "Employee not found" when opening `/employees/<other user's id>` or its `/edit` page.
